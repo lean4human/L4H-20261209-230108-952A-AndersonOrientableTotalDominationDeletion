@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Nonedges and self-pairs have neither arc. Each actual edge has exactly one directed arc.",
+      "clause": "orientation",
+      "conclusion": "An orienting mapping of the paper determines exactly the arc relations allowed by these two conditions.",
+      "definitions": "Adjacency is equivalent to the presence of one of the two arcs, and asymmetry enforces uniqueness.",
+      "dependencies": "The construction uses Mathlib SimpleGraph.Adj and the propositional conditions in IsOrientation.",
+      "hypotheses": "SimpleGraph supplies symmetric loopless adjacency on the same vertex type as the arc relation.",
+      "nonvacuity": "Choosing one direction for each edge produces an orientation of a finite simple graph.",
+      "quantifiers": "Both endpoints range over the whole vertex type for each candidate arc relation.",
+      "scope_and_credit": "This is the orientation definition of Anderson, Dravec, Johnston and Kuenzel in section 1.1, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any vertex of in-degree zero makes the orientation ineligible, even if other vertices have in-neighbors.",
+      "clause": "validity",
+      "conclusion": "The condition selects exactly the orientations whose vertices all have positive in-degree.",
+      "definitions": "An incoming arc from u makes u an in-neighbor of v, giving positive in-degree as on pp. 3–4.",
+      "dependencies": "The formula is an existence predicate over vertices of the orientation, via its arc relation.",
+      "hypotheses": "The upper invariant requires both IsOrientation and IsValid for the same relation.",
+      "nonvacuity": "The connected cyclic domain of the conjecture ensures existence of a valid orientation by p. 4.",
+      "quantifiers": "For each vertex v there exists a vertex u with an arc from u to v.",
+      "scope_and_credit": "Section 1.1, p. 4 gives this validity condition in the definitions of both orientable invariants.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Membership of v in S still requires an in-neighbor in S. The loopless orientation forbids self-domination.",
+      "clause": "total-dominating-set",
+      "conclusion": "The predicate captures the paper’s requirement that every vertex in the digraph be dominated by S.",
+      "definitions": "Set V is a vertex subset, and arc u v expresses domination of v by u.",
+      "dependencies": "The definition uses vertex set membership and the same arc relation as IsValid.",
+      "hypotheses": "The orientation and its total dominating set use the same underlying vertex type.",
+      "nonvacuity": "In a valid orientation the entire vertex set satisfies this predicate by its positive in-degrees.",
+      "quantifiers": "For every vertex v, an incoming neighbor u must be found in the chosen set S.",
+      "scope_and_credit": "The set definition appears in section 1.1, p. 3. Observation 2.1 on p. 5 restates the member condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target vertex type is finite, so Set.ncard counts every eligible subset as a finite set.",
+      "clause": "minimum-cardinality",
+      "conclusion": "The term yields exactly the least number of vertices in a total dominating set of the orientation.",
+      "definitions": "The natural-number infimum of those cardinalities returns their minimum, implementing gamma_t.",
+      "dependencies": "The definition uses Mathlib Set.ncard and sInf on natural numbers, with TotalDominates for eligibility.",
+      "hypotheses": "The vertex type is finite and the upper invariant only uses totalDomination on valid orientations.",
+      "nonvacuity": "Validity makes the entire vertex set an eligible total dominating set, so the cardinality candidates are nonempty.",
+      "quantifiers": "The natural-number candidates are the cardinalities of all vertex subsets satisfying total domination.",
+      "scope_and_credit": "Section 1.1, p. 3 defines gamma_t as the minimum cardinality of a total dominating set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every candidate is at most the number of vertices. The domain excludes trees, which admit no valid orientation.",
+      "clause": "upper-orientable-number",
+      "conclusion": "The outer maximum is the upper orientable total domination number DOM_t of the paper.",
+      "definitions": "Each candidate is the minimum size for that orientation, and sSup selects their largest value on this domain.",
+      "dependencies": "The definition combines IsOrientation, IsValid and totalDomination with the maximum of a bounded nonempty set of naturals.",
+      "hypotheses": "Both graphs are finite, connected and cyclic, so both admit a valid orientation as stated on p. 4.",
+      "nonvacuity": "Existence of a valid orientation makes the bounded set of candidate natural numbers nonempty.",
+      "quantifiers": "The candidate numbers range over all orientations that supply an incoming arc to every vertex.",
+      "scope_and_credit": "Section 1.1, p. 4 defines the upper invariant. The paper credits earlier work [8, 10] for the invariants.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deleting v removes its incident edges and retains all other edges, including those between any two surviving vertices.",
+      "clause": "finite-simple-induced-deletion",
+      "conclusion": "The Lean graph H is the induced deletion G-v in the statement of Conjecture 2.7.",
+      "definitions": "The induced graph on u ≠ v has exactly the retained vertices and the original edges between them.",
+      "dependencies": "This translation uses Mathlib Finite, SimpleGraph and SimpleGraph.induce on a vertex subtype.",
+      "hypotheses": "Finite V is the original finiteness assumption. The induced vertex subtype inherits finiteness.",
+      "nonvacuity": "The fixed example on Fin 6 supplies an eligible original graph and a particular eligible vertex 5.",
+      "quantifiers": "The target ranges over every finite vertex type, every simple graph on it, and each vertex of that type.",
+      "scope_and_credit": "Section 1.1, p. 4 introduces induced subgraphs, and Conjecture 2.7, p. 7 specifies the vertex deletion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A disconnected deletion or an acyclic deletion fails the hypothesis even when the original graph is connected and cyclic.",
+      "clause": "connected-cyclic-domain",
+      "conclusion": "These conditions select exactly the original graph and deletion pairs admitted by Conjecture 2.7.",
+      "definitions": "Connected and the negation of IsAcyclic express membership in C, the connected cyclic class.",
+      "dependencies": "Mathlib graph connectivity and acyclicity apply directly to the original graph and the induced graph.",
+      "hypotheses": "The four graph conditions are explicit implications after H is defined as the induced deletion.",
+      "nonvacuity": "The fixed witness is a triangle and a square sharing a vertex. Deleting the square’s opposite vertex retains a connected graph containing the triangle.",
+      "quantifiers": "Both connectivity and cyclicity must hold for each of the original graph and the specified deletion.",
+      "scope_and_credit": "Section 1.1, p. 4 defines C. Conjecture 2.7, p. 7 explicitly requires both graphs to belong to C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices of any degree are covered when both graphs are connected and cyclic, including eligible nonleaf deletions.",
+      "clause": "universal-deletion-bound",
+      "conclusion": "The upper invariant of G is bounded by the upper invariant of H plus one, in the same direction as in v1.",
+      "definitions": "Each occurrence of upperTotalDomination is the maximum of the directed total domination number over valid orientations.",
+      "dependencies": "The inequality is on natural numbers using the locally defined upper invariant. The registered upstream declaration provides its disproof.",
+      "hypotheses": "Both G and its induced deletion H must satisfy the stated connectivity and cyclicity conditions.",
+      "nonvacuity": "The fixed six-vertex witness and its five-vertex deletion satisfy all four hypotheses and have values 5 and 3.",
+      "quantifiers": "The inequality is asserted for every finite graph and each specified vertex satisfying the two membership conditions in C.",
+      "scope_and_credit": "The four v1 authors formulate Conjecture 2.7 after discussing [10], Lemma 11 of Holley, Lai and Yue. TrureTuring receives credit for the later formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c66377afc33a7138757c6f512a7cc3b56c861f0b4730287bc0ab2ae346c24386",
+  "repository": "lean4human/L4H-20261209-230108-952A-AndersonOrientableTotalDominationDeletion",
+  "reviewer_operation": "site-review-4XSoPh1h63aF4KwlrahrEfKLH5_vuS0iCREeMUaAnfk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover the definition of orientation, the validity condition, total domination, the minimum over sets and maximum over orientations, the universally quantified finite graph and induced vertex deletion, membership of both graphs in C, and the inequality. Each excerpt is an exact frozen README substring paired with an exact Target.lean fragment. The English and Chinese publication fields preserve these obligations from section 1.1, pp. 3–4 and Conjecture 2.7, p. 7 of arXiv:2311.16307v1.",
+  "source_digest": "ebe8e6f9064842a6bcf3b608bed986af3bfbc36c389930ff4676568725e1112d",
+  "target_id": "proposition"
+}
