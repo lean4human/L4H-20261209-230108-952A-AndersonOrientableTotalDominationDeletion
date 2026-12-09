@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-230108-952A-AndersonOrientableTotalDominationDeletion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "An orientation $D$ of a graph directs each edge in exactly one of its two possible directions. It is valid if each vertex has in-degree at least one. A total dominating set of $D$ is a set $S\\subseteq V(D)$ such that every vertex of $D$, including every vertex in $S$, has an in-neighbor in $S$. Write $\\gamma_t(D)$ for the minimum cardinality of a total dominating set. For a finite connected graph $H$ containing a cycle, let $\\mathrm{DOM}_t(H)$ denote the maximum of $\\gamma_t(D)$ over all valid orientations $D$ of $H$.\n\nThe conjecture asserts that for every finite simple graph $G$ and every vertex $v\\in V(G)$ such that both $G$ and its induced deletion $G-v$ are connected and contain a cycle, the following inequality holds.\n\n$$\n\\mathrm{DOM}_t(G)\\le \\mathrm{DOM}_t(G-v)+1.\n$$",
+          "title": "Anderson et al.’s Conjecture 2.7 on Vertex Deletion and Upper Orientable Total Domination",
+          "value": "Lemma 2.6 gives $\\mathrm{DOM}_t(G-v)\\le\\mathrm{DOM}_t(G)$ on this domain. The conjecture asks whether the decrease is at most one for every eligible vertex."
+        },
+        "zh": {
+          "statement": "图的一个定向 $D$ 给每条边指定两个可能方向中的恰好一个。若 $D$ 的每个顶点入度至少为 $1$，则称该定向有效。若 $D$ 的每个顶点（包括 $S$ 自身的顶点）在 $S\\subseteq V(D)$ 中都有入邻点，则称 $S$ 是 $D$ 的全支配集。用 $\\gamma_t(D)$ 表示全支配集的最小基数。对于含环的有限连通图 $H$，其上可定向全支配数 $\\mathrm{DOM}_t(H)$ 是 $\\gamma_t(D)$ 在 $H$ 的所有有效定向 $D$ 上的最大值。\n\n猜想断言，对每个有限简单图 $G$ 和每个顶点 $v\\in V(G)$，只要 $G$ 与删点所得的诱导子图 $G-v$ 均连通且各含至少一个环，就有下列不等式。\n\n$$\n\\mathrm{DOM}_t(G)\\le \\mathrm{DOM}_t(G-v)+1.\n$$",
+          "title": "Anderson 等人关于删点与上可定向全支配数的猜想 2.7",
+          "value": "在本题的图类上，引理 2.6 给出 $\\mathrm{DOM}_t(G-v)\\le\\mathrm{DOM}_t(G)$。猜想询问删去任一符合条件的顶点时，这个数的降幅是否至多为 1。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sarah E. Anderson",
+          "Tanja Dravec",
+          "Daniel Johnston",
+          "Kirsti Kuenzel"
+        ],
+        "locator": "§2, Conjecture 2.7, printed p. 7 and PDF p. 7.",
+        "path": "README.md",
+        "prior_credit": "Holley, Lai, and Yue stated the deletion bound in their Lemma 11. Anderson, Dravec, Johnston, and Kuenzel identify a gap in its proof and formulate Conjecture 2.7 in v1. The TrureTuring project refutes the entire conjecture at the fixed commit using a triangle and a square that share one vertex. The upper numbers before and after deletion are 5 and 3. The v1 Proposition 2.3 and Blázsik–Nagy’s Theorem 1.3 give these values for the same witness.",
+        "revision": "db4c637a6d977625054a969ad058c79d86851e56",
+        "sha256": "ebe8e6f9064842a6bcf3b608bed986af3bfbc36c389930ff4676568725e1112d"
+      },
+      "state": "preparing",
+      "target_digest": "1e9ea40f4b5be5559ab19b83aa361b72eb5c87a64b1cd1fbcba172f905ef31a5"
+    }
+  }
 }
