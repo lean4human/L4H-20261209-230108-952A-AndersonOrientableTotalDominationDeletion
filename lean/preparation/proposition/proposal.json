@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An orientation $D$ of a graph directs each edge in exactly one of its two possible directions.",
+      "id": "orientation",
+      "lean_fragment": "(∀ u v, G.Adj u v ↔ arc u v ∨ arc v u) ∧\n    (∀ u v, arc u v → ¬ arc v u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is valid if each vertex has in-degree at least one.",
+      "id": "validity",
+      "lean_fragment": "def AndersonOrientableDeletion.IsValid {V : Type*} (arc : V → V → Prop) : Prop :=\n  ∀ v, ∃ u, arc u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A total dominating set of $D$ is a set $S\\subseteq V(D)$ such that every vertex of $D$, including every vertex in $S$, has an in-neighbor in $S$.",
+      "id": "total-dominating-set",
+      "lean_fragment": "def AndersonOrientableDeletion.TotalDominates {V : Type*}\n    (arc : V → V → Prop) (S : Set V) : Prop :=\n  ∀ v, ∃ u ∈ S, arc u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\gamma_t(D)$ for the minimum cardinality of a total dominating set.",
+      "id": "minimum-cardinality",
+      "lean_fragment": "sInf {n | ∃ S : Set V, AndersonOrientableDeletion.TotalDominates arc S ∧ S.ncard = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite connected graph $H$ containing a cycle, let $\\mathrm{DOM}_t(H)$ denote the maximum of $\\gamma_t(D)$ over all valid orientations $D$ of $H$.",
+      "id": "upper-orientable-number",
+      "lean_fragment": "sSup {n | ∃ arc : V → V → Prop,\n    AndersonOrientableDeletion.IsOrientation G arc ∧\n      AndersonOrientableDeletion.IsValid arc ∧\n      AndersonOrientableDeletion.totalDomination arc = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$G$ is a finite simple undirected graph, $v\\in V(G)$, and $G-v$ is the subgraph induced by $V(G)\\setminus\\{v\\}$.",
+      "id": "finite-simple-induced-deletion",
+      "lean_fragment": "∀ (V : Type) [Finite V] (G : SimpleGraph V) (v : V),\n    let H := G.induce {u | u ≠ v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both $G$ and $G-v$ are connected and contain a cycle.",
+      "id": "connected-cyclic-domain",
+      "lean_fragment": "G.Connected → ¬ G.IsAcyclic → H.Connected → ¬ H.IsAcyclic →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every finite simple graph $G$ and every vertex $v\\in V(G)$ such that both $G$ and its induced deletion $G-v$ are connected and contain a cycle, the following inequality holds.\n\n$$\n\\mathrm{DOM}_t(G)\\le \\mathrm{DOM}_t(G-v)+1.\n$$",
+      "id": "universal-deletion-bound",
+      "lean_fragment": "AndersonOrientableDeletion.upperTotalDomination G ≤\n        AndersonOrientableDeletion.upperTotalDomination H + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db4c637a6d977625054a969ad058c79d86851e56",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the minimum cardinality of a total dominating set and the maximum of those minima over valid orientations. The same definitions express the two values in the eligible six-vertex refutation.",
+      "credit": "Sarah E. Anderson, Tanja Dravec, Daniel Johnston and Kirsti Kuenzel formulate Conjecture 2.7 in arXiv:2311.16307v1, p. 7, after discussing a proof gap in Holley, Lai and Yue [10], Lemma 11. TrureTuring supplies the exact formal refutation at b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "Lemma 2.6 proves monotonicity under induced deletion within the connected cyclic class. Conjecture 2.7 asks whether every eligible vertex deletion decreases the upper orientable total domination number by at most one.",
+      "statement": "An orientation $D$ of a graph directs each edge in exactly one of its two possible directions. It is valid if each vertex has in-degree at least one. A total dominating set of $D$ is a set $S\\subseteq V(D)$ such that every vertex of $D$, including every vertex in $S$, has an in-neighbor in $S$. Write $\\gamma_t(D)$ for the minimum cardinality of a total dominating set. For a finite connected graph $H$ containing a cycle, let $\\mathrm{DOM}_t(H)$ denote the maximum of $\\gamma_t(D)$ over all valid orientations $D$ of $H$.\n\nThe conjecture asserts that for every finite simple graph $G$ and every vertex $v\\in V(G)$ such that both $G$ and its induced deletion $G-v$ are connected and contain a cycle, the following inequality holds.\n\n$$\n\\mathrm{DOM}_t(G)\\le \\mathrm{DOM}_t(G-v)+1.\n$$",
+      "title": "Anderson et al.’s Conjecture 2.7 on Vertex Deletion and Upper Orientable Total Domination"
+    },
+    "zh": {
+      "contribution": "Lean 目标先取每个有效定向的最小全支配集基数，再取这些最小值的最大值。固定的六顶点反例用同一组定义比较删点前后的数值。",
+      "credit": "Sarah E. Anderson、Tanja Dravec、Daniel Johnston 与 Kirsti Kuenzel 在 arXiv:2311.16307v1 第 7 页提出猜想 2.7。第 6 页说明了 Holley、Lai 与 Yue 的文献 [10] 引理 11 的证明缺口。TrureTuring 在固定提交 b253d330cf4d798996da941c53ba792e34f46e40 给出完整形式化否证。",
+      "motivation": "引理 2.6 证明含环连通图的上可定向全支配数在诱导删点下单调不增。猜想 2.7 询问删去每个符合条件的顶点时，该数的降幅是否至多为一。",
+      "statement": "图的一个定向 $D$ 给每条边指定两个可能方向中的恰好一个。若 $D$ 的每个顶点入度至少为 $1$，则称该定向有效。若 $D$ 的每个顶点（包括 $S$ 自身的顶点）在 $S\\subseteq V(D)$ 中都有入邻点，则称 $S$ 是 $D$ 的全支配集。用 $\\gamma_t(D)$ 表示全支配集的最小基数。对于含环的有限连通图 $H$，其上可定向全支配数 $\\mathrm{DOM}_t(H)$ 是 $\\gamma_t(D)$ 在 $H$ 的所有有效定向 $D$ 上的最大值。\n\n猜想断言，对每个有限简单图 $G$ 和每个顶点 $v\\in V(G)$，只要 $G$ 与删点所得的诱导子图 $G-v$ 均连通且各含至少一个环，就有下列不等式。\n\n$$\n\\mathrm{DOM}_t(G)\\le \\mathrm{DOM}_t(G-v)+1.\n$$",
+      "title": "Anderson 等人关于删点与上可定向全支配数的猜想 2.7"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-230108-952A-AndersonOrientableTotalDominationDeletion",
+  "review_scope": {
+    "boundary_cases": "Both graph hypotheses exclude acyclic and disconnected deletions. An orientation with a vertex of in-degree zero fails validity. A total dominating set supplies an incoming neighbor even to its own members.",
+    "correspondence": {
+      "conclusion": "The upper orientable total domination number of the original graph is at most that of the induced deletion plus one. The inequality and both t subscripts are preserved in the English and Chinese statements.",
+      "correspondence": "The frozen README clauses and Target.lean fragments preserve the vertex domain, quantifiers, graph assumptions, induced deletion, layers of extrema and inequality direction. Both decoded translations have the same mathematical obligations.",
+      "definitions": "Section 1.1, pp. 3–4 defines orientation, in-neighbors, total dominating sets, validity, gamma_t, the upper invariant and C. The Lean predicates and natural-number extrema implement those definitions on the stated finite domain.",
+      "hypotheses": "The target quantifies over finite vertex types, simple graphs and a vertex. It imposes connectedness and existence of a cycle separately on the graph and on the subtype graph induced by the complement of that vertex.",
+      "reviewer": "site-review-4XSoPh1h63aF4KwlrahrEfKLH5_vuS0iCREeMUaAnfk",
+      "scope": "The target is the full universal upper-invariant conjecture posed in v1. Lemma 2.6 proves monotonicity, Lemma 2.9 treats the lower invariant and Lemma 2.10 treats a weaker existential deletion statement. The later TrureTuring disproof is credited separately.",
+      "source_statement": "In section 2, p. 7, Conjecture 2.7 of arXiv:2311.16307v1 asserts DOM_t(G) ≤ DOM_t(G-v)+1 whenever a graph G and its specified vertex deletion G-v lie in C."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the predicates and extrema locally. The solution rewrites orientation membership and the upper invariant to use TrureTuring’s closed negation of the same claim. Lean elaboration and proof verification are handled by the service and repository CI.",
+    "domains": "The graphs are finite, simple and undirected. An orientation is a choice of one arc per edge. Total dominating sets are vertex subsets and the deletion vertex type contains every vertex distinct from v.",
+    "nonvacuity": "Section 1.1, p. 4 states that each graph in C has a valid orientation. The full vertex set then totally dominates this orientation, and all cardinalities are bounded by the order. The fixed example instantiates the entire graph and deletion domain.",
+    "preparer": "site-publication-db4c637a6d977625054a969ad058c79d86851e56",
+    "reviewer": "site-review-4XSoPh1h63aF4KwlrahrEfKLH5_vuS0iCREeMUaAnfk",
+    "source_sha256": "ebe8e6f9064842a6bcf3b608bed986af3bfbc36c389930ff4676568725e1112d",
+    "target_digest": "1e9ea40f4b5be5559ab19b83aa361b72eb5c87a64b1cd1fbcba172f905ef31a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sarah E. Anderson",
+      "Tanja Dravec",
+      "Daniel Johnston",
+      "Kirsti Kuenzel"
+    ],
+    "locator": "§2, Conjecture 2.7, printed p. 7 and PDF p. 7.",
+    "path": "README.md",
+    "prior_credit": "Holley, Lai, and Yue stated the deletion bound in their Lemma 11. Anderson, Dravec, Johnston, and Kuenzel identify a gap in its proof and formulate Conjecture 2.7 in v1. The TrureTuring project refutes the entire conjecture at the fixed commit using a triangle and a square that share one vertex. The upper numbers before and after deletion are 5 and 3. The v1 Proposition 2.3 and Blázsik–Nagy’s Theorem 1.3 give these values for the same witness.",
+    "revision": "db4c637a6d977625054a969ad058c79d86851e56",
+    "sha256": "ebe8e6f9064842a6bcf3b608bed986af3bfbc36c389930ff4676568725e1112d"
+  },
+  "source_digest": "ebe8e6f9064842a6bcf3b608bed986af3bfbc36c389930ff4676568725e1112d",
+  "sources": {
+    "README.md": {
+      "sha256": "ebe8e6f9064842a6bcf3b608bed986af3bfbc36c389930ff4676568725e1112d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Each undirected edge is represented by exactly one arc. -/\ndef AndersonOrientableDeletion.IsOrientation {V : Type*}\n    (G : SimpleGraph V) (arc : V → V → Prop) : Prop :=\n  (∀ u v, G.Adj u v ↔ arc u v ∨ arc v u) ∧\n    (∀ u v, arc u v → ¬ arc v u)\n\n/-- Every vertex has an incoming arc. -/\ndef AndersonOrientableDeletion.IsValid {V : Type*} (arc : V → V → Prop) : Prop :=\n  ∀ v, ∃ u, arc u v\n\n/-- Every vertex has an in-neighbor in S, including vertices in S. -/\ndef AndersonOrientableDeletion.TotalDominates {V : Type*}\n    (arc : V → V → Prop) (S : Set V) : Prop :=\n  ∀ v, ∃ u ∈ S, arc u v\n\n/-- The minimum size of a total dominating set in a valid finite orientation. -/\nnoncomputable def AndersonOrientableDeletion.totalDomination {V : Type*}\n    (arc : V → V → Prop) : ℕ :=\n  sInf {n | ∃ S : Set V, AndersonOrientableDeletion.TotalDominates arc S ∧ S.ncard = n}\n\n/-- The maximum total domination number over the valid orientations of a finite graph. -/\nnoncomputable def AndersonOrientableDeletion.upperTotalDomination {V : Type*}\n    (G : SimpleGraph V) : ℕ :=\n  sSup {n | ∃ arc : V → V → Prop,\n    AndersonOrientableDeletion.IsOrientation G arc ∧\n      AndersonOrientableDeletion.IsValid arc ∧\n      AndersonOrientableDeletion.totalDomination arc = n}\n\n/-- Anderson et al., Conjecture 2.7, arXiv:2311.16307v1, p. 7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Finite V] (G : SimpleGraph V) (v : V),\n    let H := G.induce {u | u ≠ v}\n    G.Connected → ¬ G.IsAcyclic → H.Connected → ¬ H.IsAcyclic →\n      AndersonOrientableDeletion.upperTotalDomination G ≤\n        AndersonOrientableDeletion.upperTotalDomination H + 1\n",
+    "state": "preparing",
+    "target_digest": "1e9ea40f4b5be5559ab19b83aa361b72eb5c87a64b1cd1fbcba172f905ef31a5"
+  },
+  "target_id": "proposition"
+}
